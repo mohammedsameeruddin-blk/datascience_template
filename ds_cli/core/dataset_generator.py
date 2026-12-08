@@ -1,4 +1,5 @@
 from pathlib import Path
+
 from jinja2 import Environment, FileSystemLoader
 
 
@@ -34,6 +35,10 @@ class DatasetFileGenerator:
         }
 
         created_files = []
+
+        helper = self.project_root / "common_utils" / "data_inputs.py"
+        if not helper.exists():
+            created_files.append(self._render("data_inputs.py.jinja", helper, context))
 
         # config
         created_files.append(

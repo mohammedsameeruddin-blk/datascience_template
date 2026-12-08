@@ -43,6 +43,12 @@ ds-cli add-dataset /path/to/project --dataset-name <name>
 - `src/<project>/dataflow/preprocess/<dataset>_preprocess.py`
 - `src/<project>/dataflow/features/<dataset>_features.py`
 
+The generated classes accept a DataFrame or a named mapping. One named input is
+unwrapped; for multiple inputs implement `merge_inputs` to return one DataFrame.
+The CLI adds `common_utils/data_inputs.py` when absent and never replaces an
+existing helper. Handle dataset-specific joins, missing values and finite
+numeric features in project code; the CLI does not guess domain semantics.
+
 ---
 
 ### `remove-dataset`
@@ -81,6 +87,10 @@ ds-cli add-model /path/to/project --model-name <name> --model-type <type>
 - `src/<project>/models/<model>/config/`
 - `src/<project>/models/<model>/training/`
 - `src/<project>/models/<model>/inference/`
+
+Generated tuning and evaluation use shuffled K-fold. A chronological MLOps
+train/test split or `time_data` setting alone does not make them time-aware;
+implement project-specific validation and leakage-safe features where needed.
 
 ---
 
