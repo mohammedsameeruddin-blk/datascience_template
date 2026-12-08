@@ -64,8 +64,8 @@ one DataFrame. The scaffold deliberately does not guess join keys or merge
 semantics; without an implementation it raises `NotImplementedError`.
 Featurization uses the same hook in `fit()` and `transform()` and returns one
 feature DataFrame per pipeline.
-Datasets created by the separately maintained `ds-cli` may still use the
-single-DataFrame scaffold and need the same adaptation for multiple inputs.
+Datasets created by the updated `ds-cli` also support named inputs and require
+project-specific `merge_inputs` logic for multiple inputs.
 
 Domain-specific missing values must be handled in `merge_inputs`,
 `transform`, or `coerce_types`. Do not assume a generic join or interpolation
