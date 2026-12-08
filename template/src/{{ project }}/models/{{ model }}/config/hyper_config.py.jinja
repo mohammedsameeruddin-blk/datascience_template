@@ -45,6 +45,8 @@ config = {
         "cluster_size": 4,
         "seed": 42,
         "test_ratio": 0.3,
+        # Reserved for project-specific time-aware validation; the scaffold's
+        # tuning and evaluation use shuffled K-fold regardless of this setting.
         "time_data": {"time_split": False},
         "selection_metric": "{{ 'roc_auc' if model_type == 'Classification' else 'rmse' }}",  # change the metric as per the requirement from the above lookup
         "scaler": "standard",  # "standard" (StandardScaler) | "min_max" (MinMaxScaler)

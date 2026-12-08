@@ -1,0 +1,25 @@
+from collections.abc import Callable
+
+import pandas as pd
+
+
+def resolve_data_input(
+    data: pd.DataFrame | dict[str, pd.DataFrame],
+    merge_inputs: Callable[[dict[str, pd.DataFrame]], pd.DataFrame],
+) -> pd.DataFrame:
+    """Resolve one DataFrame or delegate multiple named inputs to a project hook."""
+    if isinstance(data, pd.DataFrame):
+        return data
+    if not isinstance(data, dict):
+        raise TypeError("Input must be a DataFrame or a dictionary of DataFrames")
+    if not data:
+        raise ValueError("Named input data must not be empty")
+    for name, frame in data.items():
+        if not isinstance(name, str) or not name:
+            raise ValueError("Input names must be non-empty strings")
+        if not isinstance(frame, pd.DataFrame):
+            raise TypeError(f"Input '{name}' must be a pandas DataFrame")
+    result = next(iter(data.values())) if len(data) == 1 else merge_inputs(data)
+    if not isinstance(result, pd.DataFrame):
+        raise TypeError("merge_inputs must return a pandas DataFrame")
+    return result

@@ -54,6 +54,31 @@ After generation:
 2. Open `src/{{ project }}/dataflow/preprocess/<dataset_name>_preprocess.py` — implement `coerce_types()` and `transform()`
 3. Open `src/{{ project }}/dataflow/features/<dataset_name>_features.py` — implement `_engineer()` with your feature logic
 
+### Named inputs and MLOps
+
+Preprocessing and featurization accept either a DataFrame or a dictionary of
+named DataFrames. A single named input is passed through as a DataFrame.
+For multiple inputs, implement `merge_inputs(self, data)` in the relevant
+class: `data` contains the names configured in MLOps, and the hook must return
+one DataFrame. The scaffold deliberately does not guess join keys or merge
+semantics; without an implementation it raises `NotImplementedError`.
+Featurization uses the same hook in `fit()` and `transform()` and returns one
+feature DataFrame per pipeline.
+Datasets created by the separately maintained `ds-cli` may still use the
+single-DataFrame scaffold and need the same adaptation for multiple inputs.
+
+Domain-specific missing values must be handled in `merge_inputs`,
+`transform`, or `coerce_types`. Do not assume a generic join or interpolation
+can reconstruct time-series values; for example, sparse daily source rows may
+require a project-specific daily calendar or boundary strategy. Keep numeric
+feature outputs finite before writing to Feature Store or drift monitoring,
+and raise a clear validation error when source observations are insufficient.
+
+The MLOps chronological train/test split does not automatically make DS
+hyperparameter tuning or evaluation time-aware. The scaffold uses shuffled
+K-fold validation; implement a project-specific chronological validation
+strategy and leakage-safe features before using it for forecasting.
+
 ---
 
 ## Removing a Model or Dataset
