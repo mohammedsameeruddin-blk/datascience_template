@@ -114,5 +114,10 @@ ds_<project_name>/
 
 | Version | Notes |
 |---|---|
+| `v1.2.0` | Named DataFrame inputs with project-specific multi-input merge hooks; guidance on missing values and time-aware validation. Existing single-DataFrame usage remains supported. |
 | `v1.1.0` | Added `model_pipeline.py` — sklearn Pipeline factory functions for inference-time transforms; `feature_scaling()` skips when `scaler=None`; `enable` flag per model in `hyper_config.py` to skip a model without removing its config |
 | `v1.0.0` | Initial release — restructured template, naming validation, `copier update` support |
+
+Generated projects install `ds-cli` separately from the `feature/cli_support`
+branch; the template tag does not pin the CLI version. Refresh and review the
+project lockfile when updating the CLI.
